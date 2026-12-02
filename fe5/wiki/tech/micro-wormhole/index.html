@@ -7,6 +7,12 @@
 
   <link rel="stylesheet" href="/fe5/root.css">
 
+  <style>
+    .svg {
+      width: 90%;
+    }
+  </style>
+
   <script type="module" src="/fe5/root.js"></script>
   <script type="module" src="/fe5/modules/tooltip.js"></script>
 </head>
@@ -24,22 +30,17 @@
     <info-box>
       ${类型}${基础参数}(${信道数量}${收发模式})
     </info-box>
-
-    <p>其中：</p>
-
-    <info-box>
-      <ul>
-        <li><span tooltip text="一个字母">类型</span>：指示模块能传输什么，例如E（电子）和P（光子）。</li>
-        <li><span tooltip text="字符串">基础参数</span>：模块的基础参数，不同型号有不同意思，请参阅下文。</li>
-        <li><span tooltip text="任意位数">信道数量</span>：模块内建的可用微虫洞数量，通常该参数越大，传输带宽越大。</li>
-        <li><span tooltip text="可以为R，T，或者RT">收发模式</span>：R代表该模块只支持接受，T代表只支持发送，RT代表既支持发送也支持接受。</li>
-      </ul>
-    </info-box>
+    <ul>
+      <span>其中：</span>
+      <li><span tooltip text="一个字母">类型</span>：指示模块能传输什么，例如E（电子）和P（光子）。</li>
+      <li><span tooltip text="字符串">基础参数</span>：模块的基础参数，不同型号有不同意思，请参阅下文。</li>
+      <li><span tooltip text="任意位数">信道数量</span>：模块内建的可用微虫洞数量，通常该参数越大，传输带宽越大。</li>
+      <li><span tooltip text="可以为R，T，或者RT">收发模式</span>：R代表该模块只支持接受，T代表只支持发送，RT代表既支持发送也支持接受。</li>
+    </ul>
 
     <h3>原理</h3>
-
-    <info-box>
-      <img class="info-img" src="/fe5/assets/wormhole-1.svg">
+    <info-box class="svg">
+      <svg viewBox="0 0 211.667 158.75"><g stroke-linecap="round" stroke-linejoin="round"><path d="M81.69 17.27L55.078 49.203c-7.8 8.207-7.832 17.825-7.832 17.825v88.11l29.022-34.822v-88.11s.024-7.52 5.422-14.934z" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".794"/><ellipse cx="63.162" cy="99.275" rx="4.056" ry="9.689" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".306"/><ellipse cx="147.807" cy="99.275" rx="4.056" ry="9.689" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".306"/><ellipse cx="104.568" cy="99.275" rx="1.523" ry="3.637" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".115"/><ellipse cx="96.308" cy="99.275" rx="1.739" ry="4.155" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".131"/><ellipse cx="112.589" cy="99.275" rx="1.739" ry="4.155" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".131"/><ellipse cx="85.51" cy="99.275" rx="2.451" ry="5.856" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".185"/><ellipse cx="124.42" cy="99.275" rx="2.451" ry="5.856" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".185"/><path d="M147.807 108.964l-23.387-3.833-11.831-1.7-8.02-.518-8.26.517-10.799 1.7-22.348 3.834s-4.056-.63-4.056-9.689 4.056-9.689 4.056-9.689L85.51 93.42l10.798 1.7 8.26.518 8.02-.518 11.832-1.7 23.387-3.834s4.056.593 4.056 9.69c0 9.096-4.056 9.688-4.056 9.688z" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".794"/><path d="M119.473 2.691c-18.346 0-29.059 5.376-35.227 11.533L55.078 49.202c5.944-6.193 16.565-11.688 35.374-11.688 43.574 0 43.206 29.494 43.206 29.513v88.411l29.02-34.822V32.204s.383-29.513-43.205-29.513z" opacity=".654" fill="#2776e0" stroke="#2c86fe" stroke-width=".794"/><path d="M62.355 71.654c0-29.506 19.427-53.425 43.392-53.425 23.965 0 43.392 23.92 43.392 53.425" opacity=".654" fill="none" stroke="#fe0000" stroke-width=".81"/><path d="M146.6 68.485l2.503 5.145 2.509-5.15" opacity=".654" fill="none" stroke="#fe0000" stroke-width=".81"/><path d="M151.725 82.036l-2.503-5.145-2.509 5.15" opacity=".654" fill="none" stroke="#05fe00" stroke-width=".81"/><path d="M62.11 78.696c-.17 2.479.18 10.589 2.968 11.224 8.08 1.872 28.704 5.593 39.392 5.6 9.756.006 30.082-3.42 40.998-5.757 4.43-.697 3.987-8.433 3.803-10.128" opacity=".654" fill="none" stroke="#05fe00" stroke-width=".81"/><path d="M59.406 72.462l5.427 5.426m-5.427 0l5.427-5.426" opacity=".654" fill="#0edb3a" fill-opacity=".882" stroke="#2c86fe" stroke-width=".81"/><text style="text-align:start" x="87.885" y="90.676" font-size="8.561" fill="#0edb3a" fill-opacity=".882" stroke-width="1.335"><tspan x="87.885" y="90.676">距离更近</tspan></text><text style="text-align:start" x="87.571" y="37.333" font-size="8.561" fill="#db0e0e" fill-opacity=".882" stroke-width="1.335"><tspan x="87.571" y="37.333">距离更远</tspan></text><text style="text-align:start" x="85.183" y="117.125" font-size="8.561" fill="#2c86fe" stroke-width="1.335"><tspan x="85.183" y="117.125">虫洞</tspan></text><path d="M103.509 113.002l5.747-12.96" opacity=".654" fill="none" stroke="#2c86fe" stroke-width=".794"/></g></svg>
       <span class="center">空间超平面的拓扑变换图，图中可见虫洞连接着超平面上两个点。</span>
     </info-box>
     <p>虫洞就是连接空间的桥梁。想要完全理解上图，先想象，我们的三维空间是一张平面，我们生活在平面上，就像我们眼中的二维生物生活在纸面上一样。然后，像弯曲纸张一样，弯曲空间，继续在空间中戳两个“洞”，连接它们……</p>
@@ -48,6 +49,7 @@
 
     <h3>建立连接</h3>
     <p>刚到手的微虫洞模块还不能直接使用，需要先建立连接。</p>
+    <strong>请严格根据步骤建立连接，任何步骤都不应被跳过，以将损失最小化。</strong>
     <ol>
       <li>确保两个模块的类型、基础参数和信道数量完全相同。</li>
       <li>检查模块的收发模式，如果一个为R则另一个必须为T或者RT，一个为T则另一个必须为R或RT，一个为RT则另一个任意。</li>

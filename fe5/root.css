@@ -5,6 +5,27 @@
   --background-glow: #303030e5;
 }
 
+::-webkit-scrollbar {
+  background-color: transparent;
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-corner,
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-track-piece {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #3a3a3a;
+  border-radius: 50px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #252525;
+}
+
 #document-title-div {
   display: flex;
   align-items: center;
@@ -40,27 +61,6 @@ body {
 
 body.show {
   visibility: visible;
-}
-
-::-webkit-scrollbar {
-  background-color: transparent;
-  width: 9px;
-  height: 9px;
-}
-
-::-webkit-scrollbar-corner,
-::-webkit-scrollbar-track,
-::-webkit-scrollbar-track-piece {
-  background-color: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #3a3a3a;
-  border-radius: 50px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: #252525;
 }
 
 #document-title-div {
@@ -218,6 +218,54 @@ li {
   margin: 10px 0;
 }
 
+code {
+  font-family: 'Courier New', Courier, monospace;
+  text-shadow: 1px 1px 0 color-mix(in srgb, currentColor 70%, black 30%);
+
+  border: 2px dashed var(--border-color);
+  border-radius: 5px;
+
+  transition: border-color 200ms;
+}
+
+code:hover {
+  border-color: var(--border-glow);
+}
+
+del {
+  color: #f5bfbf;
+  text-decoration-thickness: 2px;
+}
+
+@keyframes flashingWarning {
+  50% {border-color: #ec575785;}
+}
+
+strong {
+  display: block;
+
+  margin: 15px 0;
+  padding: 8px;
+
+  width: fit-content;
+  max-width: 90%;
+  overflow-wrap: break-word;
+
+  color: #ec5757;
+  font-size: 120%;
+
+  text-shadow: none;
+
+  border: 2px solid #ec5757;
+  border-radius: 5px;
+
+  animation: flashingWarning 2s infinite;
+}
+
+strong::before {
+  content: "⚠注意：";
+}
+
 text-box {
   display: flex;
   flex-direction: column;
@@ -261,31 +309,12 @@ info-box {
   transition: border-color 200ms;
 }
 
-code {
-  font-family: 'Courier New', Courier, monospace;
-  text-shadow: 1px 1px 0 color-mix(in srgb, currentColor 70%, black 30%);
-
-  border: 2px dashed var(--border-color);
-  border-radius: 5px;
-
-  transition: border-color 200ms;
-}
-
 text-box:hover {
   border-color: var(--border-glow);
 }
 
 info-box:hover {
   border-color: var(--border-glow);
-}
-
-code:hover {
-  border-color: var(--border-glow);
-}
-
-del {
-  color: #f5bfbf;
-  text-decoration-thickness: 2px;
 }
 
 @keyframes flashingUnderline {
@@ -305,7 +334,11 @@ id- {
   cursor: pointer;
 }
 
-figcaption {
-  display: flex;
-  justify-content: center;
+info-box.svg {
+  width: 90%;
+}
+
+info-box.svg>svg {
+  width: 100%;
+  height: 100%;
 }
