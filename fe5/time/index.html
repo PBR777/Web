@@ -56,7 +56,7 @@
       const Hp = String(ts.Hp | 0).padStart(2, "0");
       const s = String(ts.s.toFixed(2)).padStart(6, "0");
 
-      const daynightState = ts.isDaytime ? "☀️日" : "🌙夜";
+      const daynightState = ts.isDaytime() ? "☀️日" : "🌙夜";
       const sleepingState = Hp < 70 ? "活动" : "睡觉";
 
       title.innerHTML = `${Y}-${D}-${H} ${daynightState}<br>` +
@@ -97,7 +97,7 @@
 
       const barLength = CVS.width - 100;
 
-      const dnp = ts.daynightProcess;
+      const dnp = ts.calDaynightPct();
       const workCycleProcess = (ts.Hp + ts.s * 100 / Time.H_CONST) / 100;
 
       ctx.resetTransform();

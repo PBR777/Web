@@ -1,5 +1,5 @@
 import { fetchJson } from "./index.js";
-import { period } from "./solar.js";
+import { period, getSkyObject } from "./solar.js";
 
 /**@typedef {Time | timestamp} TimeObject */
 
@@ -10,6 +10,8 @@ export const D_CONST = ((a, b) => a * b / (a + b))
 export const Y_CONST = D_CONST * 11;
 export const H_CONST = D_CONST / 36;
 export const HP_CONST = H_CONST / 100;
+
+export const SEASON_PERIOD = getSkyObject("sun-1").orbitalPeriod;
 
 const STARTED_TIME = Math.round(1783434536027 - 31.956 * 365.256 * 24 * 60 * 60 * 1000);
 
@@ -108,16 +110,29 @@ class Time {
   get H() { return this.#H; }
   get Hp() { return this.#Hp; }
   get s() { return this.#s; }
-  get daynightProcess() {
-    return (this.#H 
-      + this.#Hp / 100
-      + this.#s / H_CONST)
-      / 36;
+
+  /**
+   * @param {number} longtitude 经度偏移，使用度数（deg）而不是弧度（rad）。
+   * @returns {number} [0, 1)，0表示午夜，0.25表示日出，0.5表示正午，0.75表示日落。
+   */
+  calDaynightPct(longtitude = 0) {
+    return (((this.#H + this.#Hp / 100 + this.#s / H_CONST) / 36 - longtitude / 360) % 1 + 1) % 1;
   }
 
-  get isDaytime() {
-    const p = this.daynightProcess;
+  /**
+   * @param {number} longtitude 经度偏移，使用度数（deg）而不是弧度（rad）。
+   */
+  isDaytime(longtitude = 0) {
+    const p = this.calDaynightPct(longtitude);
     return p >= 0.25 && p < 0.75;
+  }
+
+  /**
+   * 
+   * @returns {number} [0, 1)，0为仲冬，0.5为仲夏。
+   */
+  calSeason() {
+    return this / SEASON_PERIOD % 1;
   }
 
   constructor(time) {
@@ -137,23 +152,23 @@ class Time {
   }
 
   toSecond() {
-    return timeToSec(this);
+    return this.valueOf();
   }
 
   toHp() {
-    return this.toSecond() / HP_CONST;
+    return this / HP_CONST;
   }
 
   toH() {
-    return this.toSecond() / H_CONST;
+    return this / H_CONST;
   }
 
   toD() {
-    return this.toSecond() / D_CONST;
+    return this / D_CONST;
   }
 
   toY() {
-    return this.toSecond() / Y_CONST;
+    return this / Y_CONST;
   }
 
   /**
@@ -190,7 +205,7 @@ class Time {
   }
 
   valueOf() {
-    return this.toSecond();
+    return timeToSec(this);
   }
 
   /**@param {TimeObject | number} t */
@@ -207,27 +222,37 @@ class Time {
   mul(factor) {
     return Time.construct(this * factor);
   }
+
+  _from(sec) {
+    const fullTime = secToTime(sec);
+
+    this.#Y = fullTime.Y;
+    this.#D = fullTime.D;
+    this.#H = fullTime.H;
+    this.#Hp = fullTime.Hp;
+    this.#s = fullTime.s;
+  }
 }
 
 export const createTime = Time.construct;
 
 let clockOffset = 0;
 
-export function now() {
-  const sec = Date.now() - STARTED_TIME + clockOffset;
+const nowTime = Time.construct(0);
 
-  return createTime(sec / 1000);
+export function now() {
+  nowTime._from((Date.now() - STARTED_TIME + clockOffset) / 1000);
+  return nowTime;
 }
 
 export async function calibrate()  {
   const startTime = Date.now();
-  const json = await fetchJson("https://api.pbrsite.dev/time");
+  const json = await fetchJson("https://api.pbrsite.dev/time", {signal: AbortSignal.timeout(15000)});
   const endTime = Date.now();
 
   const t = json.t;
 
-  if(!t || typeof t !== "number")
-    throw new Error("Invalid response from server.");
+  if(!t || typeof t !== "number") throw new Error("Invalid response from server.");
     
   clockOffset = t - Math.trunc(startTime + endTime) / 2;
 }

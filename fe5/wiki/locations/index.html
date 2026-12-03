@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fe5's Locations</title>
+
+  <link rel="stylesheet" href="/fe5/root.css">
+  <link rel="stylesheet" href="/fe5/wiki/locations/root.css">
+
+  <script type="module" src="/fe5/root.js"></script>
+
+  <script type="module">
+    import { loadMap } from "/fe5/modules/map.js";
+    loadMap("fe5-winkel_tripel-lined").appendTo(document.querySelector("#location-box"));
+  </script>
+</head>
+<body>
+  <info-box id="location-box"></info-box>
+
+  <text-box>
+
+  </text-box>
+</body>
+</html>
