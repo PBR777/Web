@@ -1,182 +1,194 @@
 <!DOCTYPE html>
 
 <html lang="zh-CN">
-
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Time</title>
-
-  <meta name="no-sidebar" content="">
+  
   <meta name="no-title" content="">
+  <meta name="no-background" content="">
 
   <link rel="stylesheet" href="/fe5/root.css">
-
   <script type="module" src="/fe5/root.js"></script>
+
+  <style>
+    #simulator {
+      aspect-ratio: 1 / 1;
+      width: 95%;
+      display: none;
+    }
+
+    .orbit {
+      stroke: #dddddd;
+      stroke-width: 1.5px;
+      fill: none;
+    }
+
+    .bar {
+      width: 95%;
+      height: 6px;
+
+      max-width: 1500px;
+
+      background-color: #dddddd;
+      border-radius: 100px;
+    }
+
+    .stop {
+      width: 8px;
+      height: 8px;
+
+      background-color: #ffffff;
+
+      border: 2px solid #ebebeb;
+      border-radius: 100%;
+
+      position: relative;
+      top: 50%;
+
+      translate: -50% -50%;
+    }
+  </style>
+
+  <script type="module" src="/fe5/modules/tooltip.js"></script>
 
   <script type="module">
     import Time from "/fe5/modules/time-system.js";
+    import { getSkyObject } from "/fe5/modules/solar.js";
+    import { create } from "/fe5/modules/index.js";
 
-    Time.calibrate();
+    const SCALE = 1e-7;
+    const SIZE = 1;
 
-    const title = document.querySelector("h1");
-    const canvas = document.getElementById("stage");
-    const ctx = canvas.getContext("2d");
+    const objMap = new Map();
 
-    const HpInSec = Time.H_CONST / 100;
-    const D_IN_d = (Time.H_CONST * 36 / 60 / 60 / 24).toFixed(5);
-    const H_IN_h = (Time.H_CONST / 60 / 60).toFixed(5);
+    /**@type {SVGGElement} */
+    const pivot = document.querySelector("#pivot");
 
-    let isSizeChanged = true;
+    function constructOrbit(skyObj) {
+      const fragment = document.createDocumentFragment();
 
-    const { drawLine, drawProcessBar } = ((ctx) => {
-      const obj = {
-        drawLine(startX, startY, endX, endY) {
-          ctx.beginPath();
-          ctx.moveTo(startX, startY);
-          ctx.lineTo(endX, endY);
-          ctx.stroke();
-        },
+      const body = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      body.style.fill = "#00aaff";
+      body.style.r = `${skyObj.radius * SCALE}px`;
+      body.setAttribute("text", skyObj.name);
+      fragment.append(body);
 
-        drawProcessBar(x, y, length, process, color) {
-          ctx.lineCap = "round";
-          obj.drawLine(x, y, x + length, y);
-          ctx.strokeStyle = color;
-          obj.drawLine(x, y, x + length * process, y);
+      for(const child of skyObj.children) {
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.dataset.id = child.id;
+
+        const orbit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        orbit.classList.add("orbit");
+        orbit.setAttribute("vector-effect", "non-scaling-stroke");
+
+        const r = (child.long + child.short) / 2 * SCALE;
+        orbit.style.r = `${r}px`;
+        
+        g.append(constructOrbit(child, r));
+
+        const obj = {
+          r,
+          obj: child,
+          element: g,
+          period: 2 * Math.PI / child.orbitalPeriod,
+          offset: (child.raw.$initPct ?? 0) * 2 * Math.PI,
         }
-      };
-      return obj;
-    })(ctx);
 
-    setInterval((function update() {
-      const ts = Time.now();
+        if(child.isOrbitRetrograde) {
+          obj.period = -obj.period;
+          obj.offset = -obj.offset;
+        }
 
-      const Y = String(ts.Y);
-      const D = String(ts.D).padStart(2, "0");
-      const H = String(ts.H).padStart(2, "0");
-      const Hp = String(ts.Hp | 0).padStart(2, "0");
-      const s = String(ts.s.toFixed(2)).padStart(6, "0");
+        objMap.set(child.id, obj);
 
-      const daynightState = ts.isDaytime() ? "☀️日" : "🌙夜";
-      const sleepingState = Hp < 70 ? "活动" : "睡觉";
-
-      title.innerHTML = `${Y}-${D}-${H} ${daynightState}<br>` +
-        `${Hp}:${s}<br><br>` +
-        `现在应该：${sleepingState}！`;
-
-      if(isSizeChanged) {
-        isSizeChanged = false;
-
-        const rect = canvas.getBoundingClientRect();
-
-        const height = 300;
-
-        canvas.style.height = `${height}px`;
-
-        canvas.height = height;
-        canvas.width = rect.width;
+        fragment.append(orbit, g);
       }
 
-      canvasTick(ctx, ts);
-
-      return update;
-    })(), 1000 / 30);
-
-    window.addEventListener("resize", () => isSizeChanged = true);
-
-    /**
-     * @param {CanvasRenderingContext2D | null}ctx
-     */
-    function canvasTick(ctx, ts) {
-      if (!ctx) return;
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      const CVS = ctx.canvas;
-      const CENTER_X = CVS.width / 2 | 0;
-      const CENTER_Y = CVS.height / 2 | 0;
-
-      const barLength = CVS.width - 100;
-
-      const dnp = ts.calDaynightPct();
-      const workCycleProcess = (ts.Hp + ts.s * 100 / Time.H_CONST) / 100;
-
-      ctx.resetTransform();
-
-      ctx.strokeStyle = "#ffffff";
-      ctx.fillStyle = "#ffffff";
-      ctx.lineWidth = 1.2;
-      ctx.textAlign = "center";
-
-      ctx.translate(CENTER_X, 30)
-      ctx.scale(3, 3);
-
-      ctx.fillText(`百分时：${ts.s.toFixed(3)}s/${HpInSec.toFixed(3)}s`, 0, 0);
-      ctx.fillText(`${(HpInSec / 60).toFixed(5)}分钟`, 0, 50 / 3);
-
-      ctx.fillText(`昼夜：${(dnp * 100).toFixed(5)}%`, 0, 100 / 3);
-      ctx.fillText(`${D_IN_d}天`, 0, 150 / 3);
-
-      ctx.fillText(`作息：${(workCycleProcess * 100).toFixed(3)}%`, 0, 200 / 3);
-      ctx.fillText(`${H_IN_h}小时`, 0, 250 / 3);
-
-      ctx.resetTransform();
-
-      ctx.lineWidth = 8;
-
-
-      drawProcessBar(50, 50, barLength, ts.s / HpInSec, "#00aa00");
-
-      const grad1 = ctx.createLinearGradient(50, 0, 50 + barLength, 0);
-      grad1.addColorStop(0.00, "#0f0f0f");
-      grad1.addColorStop(0.24, "#222230");
-      grad1.addColorStop(0.26, "#2a66aa");
-      grad1.addColorStop(0.50, "#33ccff");
-      grad1.addColorStop(0.74, "#2a66aa");
-      grad1.addColorStop(0.76, "#222230");
-      grad1.addColorStop(1.00, "#0f0f0f");
-      ctx.strokeStyle = grad1;
-
-      drawLine(50, 150, 50 + barLength, 150);
-
-      const grad2 = ctx.createLinearGradient(50, 0, 50 + barLength, 0);
-      grad2.addColorStop(0.00, "#af4d27");
-      grad2.addColorStop(0.69, "#be542a");
-      grad2.addColorStop(0.71, "#0f0f2f");
-      grad2.addColorStop(0.85, "#0e0e1f");
-      grad2.addColorStop(1.00, "#0f0f2f");
-      ctx.strokeStyle = grad2;
-
-      drawLine(50, 250, 50 + barLength, 250);
-
-      ctx.lineWidth = 0;
-
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(50 + barLength * workCycleProcess, 250, 7, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.fillStyle = "#0066ff";
-      ctx.beginPath();
-      ctx.arc(50 + barLength * dnp, 150, 7, 0, Math.PI * 2);
-      ctx.fill();
+      return fragment;
     }
 
+    const time = document.querySelector("#time-display");
+    const daynight = document.querySelector("#daynight-cycle");
+    const season = document.querySelector("#season-pct");
+    const sleeping = document.querySelector("#sleeping-pct");
+
+    document.querySelectorAll(".bar").forEach(bar => {
+      const stop = document.createElement("div");
+      stop.classList.add("stop");
+      bar.append(stop);
+    });
+    const stops = document.querySelectorAll(".stop");
+
+    let lastUpdateTime = -Infinity;
+
+    function update(t) {
+      const now = Time.now();
+      const nowSec = now.toSecond();
+
+      const daynightPct = now.calDaynightPct() * 100;
+      const seasonPct = now.calSeason() * 100;
+      const sleepingPct = now.Hp + now.s / Time.HP_CONST;
+
+      time.textContent = now.toString("full", 0);
+      daynight.textContent = `${now.isDaytime() ? "☀️" : "🌙"}昼夜: ${(daynightPct).toFixed(5)}%`;
+      season.textContent = `${seasonPct < 50 ? "❄️" : "⛱️"}季节: ${seasonPct.toFixed(6)}%`;
+      sleeping.textContent = `${sleepingPct < 70 ? "📡" : "💤"}作息: ${sleepingPct.toFixed(3)}%`;
+
+      stops[0].style.left = `${(daynightPct + 50) % 100}%`;
+      stops[1].style.left = `${(seasonPct + 50) % 100}%`;
+      stops[2].style.left = `${sleepingPct}%`;
+
+      if(t - lastUpdateTime < 5000) return requestAnimationFrame(update);
+      lastUpdateTime = t;
+
+      for(const [id, data] of objMap) {
+        data.x = Math.cos(nowSec * data.period + data.offset) * data.r;
+        data.y = -Math.sin(nowSec * data.period + data.offset) * data.r;
+
+        data.element.style.translate = `${data.x}px ${data.y}px`;
+      }
+
+      const x = objMap.get("sun-2").x + objMap.get("fe5").x;
+      const y = objMap.get("sun-2").y + objMap.get("fe5").y;
+
+      
+      pivot.style.transform = `translate(${-x}px, ${-y}px)`;
+      pivot.style.scale = "0.008";
+    
+      requestAnimationFrame(update);
+    }
+
+    pivot.appendChild(constructOrbit(getSkyObject("_center")));
+    // pivot.style.transition = "transform 3s";
+
+    update(0);
+
+    (() => {
+      const simulator = document.querySelector("#simulator");
+      simulator.setAttribute("viewBox", `${-SIZE / 2} ${-SIZE / 2} ${SIZE} ${SIZE}`);
+      simulator.style.display = "block";
+
+      new ResizeObserver(() => simulator.style.maxWidth = `${Math.min(window.screen.height * 0.95, window.screen.width)}px`)
+        .observe(document.body);
+    })();
+    
   </script>
 
-  <style>
-    #stage {
-      width: 100%;
-      color: white;
-      background-color: #00000000;
-      text-align: center;
-      color: #af4d27;
-    }
-  </style>
 </head>
 
 <body>
-  <h1>正在校准时间……</h1>
-  <canvas id="stage" width="1920" height="1080">预览加载失败 :(</canvas>
-</body>
+  <h1 id="time-display">加载中...</h1>
+  <h1 id="daynight-cycle"></h1>
+  <div class="bar" style="background: radial-gradient(ellipse 50% 100px in oklch, #0f1530 0%, #29346b 48.5%, #cf7234 50%, #4473a8 51.5%, #33c5ff 100%);"></div>
+  <h1 id="season-pct"></h1>
+  <div class="bar" style="background: radial-gradient(ellipse 50% 100px in oklch, #95d1fa 0%, #ecee78 100%)"></div>
+  <h1 id="sleeping-pct"></h1>
+  <div class="bar" style="background: linear-gradient(to right, #f0b45a 69%, #151fb4 71%)"></div>
 
+  <h1>理想化轨道</h1>
+  <svg id="simulator">
+    <g id="pivot"></g>
+  </svg>
+</body>
 </html>

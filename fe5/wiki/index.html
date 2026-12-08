@@ -256,8 +256,6 @@
         const rawTree = buildSolarTree(getSkyObject("_center"));
 
         fragment.append(create("span", "#description").setHTML(`<a href="/fe5/wiki/solar/sofar-system/">远征系</a>的天体树`).raw, generateSolarTree(rawTree));
-        
-        break;
       }
 
       return fragment;
@@ -273,12 +271,8 @@
       if(!obj.hasChild) return item;
 
       for(const childObj of obj.children) {
-        
         const child = buildSolarTree(childObj);
-
-        if(child) {
-          item.children.push(child);
-        }
+        if(child) item.children.push(child);
       }
 
       return item;
@@ -292,8 +286,9 @@
           create("span", ".indents")
             .setText(selfIndent), 
           create("a", ".links")
-          .setAttr("href", `/fe5/wiki/solar/${obj.id}/`)
-          .setText(obj.name));
+            .setAttr("href", `/fe5/wiki/solar/${obj.id}/`)
+            .setText(obj.name)
+        );
 
       if(obj.children.length === 0) return self.raw;
 

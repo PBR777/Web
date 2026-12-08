@@ -32,10 +32,6 @@
   flex-direction: column;
 }
 
-.info-img {
-  width: 100%;
-}
-
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 30px;

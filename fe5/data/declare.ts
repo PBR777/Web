@@ -31,23 +31,33 @@ type solarTreeFormat = {
 
   /**天体名称 */
   name: string;
-  /**父级天体ID，即正在环绕的天体。 */
+  /**父天体ID，即正在环绕的天体。 */
   parent?: string;
 
-  /**单位千克（kg） */
+  /**天体质量 */
   mass: number;
 
-  /**单位米（m），近拱点。*/
+  /**近拱点距离 */
   near: number;
-  /**单位米（m），远拱点。*/
+  /**远拱点距离 */
   far: number;
 
   /**自转周期，为0时代表该天体已被潮汐锁定。 */
   rotationPeriod: number;
 
+  /**赤道半径 */
+  radius: number;
+
+  /**轨道的顺行与逆行状态，默认/false顺行，true逆行。 */
+  isRetrograde?: boolean;
+
   starInfo?: {
     temperature: number; // In K
   }
+
+  // $开头的属性为约化数据，等我有那个能力后再转写成更严谨的形式。
+  /**指定0-00-00 00:000时，天体在轨道百分之几的位置。 */
+  $initPct?: number;
 };
 
 

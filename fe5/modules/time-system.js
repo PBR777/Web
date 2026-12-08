@@ -3,9 +3,7 @@ import { period, getSkyObject } from "./solar.js";
 
 /**@typedef {Time | timestamp} TimeObject */
 
-export const D_CONST = ((a, b) => a * b / (a + b))
-  (period(2.4168e10 + 1.6134e11, 2.6111e10 + 1.7431e11, 2.215e30 + 3.318e29),
-  period(2.0214e10, 2.1019e10, 3.318e29 + 7.589e24));
+export const D_CONST = ((a, b) => a * b / (a + b))(getSkyObject("sun-2").orbitalPeriod, getSkyObject("fe5").orbitalPeriod);
 
 export const Y_CONST = D_CONST * 11;
 export const H_CONST = D_CONST / 36;
@@ -256,6 +254,8 @@ export async function calibrate()  {
     
   clockOffset = t - Math.trunc(startTime + endTime) / 2;
 }
+
+calibrate();
 
 export default {
   Y_CONST,

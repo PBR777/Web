@@ -15,13 +15,12 @@ function mouseEventHandler(ev) {
   if(!text) return;
 
   switch(ev.type) {
-    case "pointerover":
-    tooltip.setHTML(text).addClass("show");
-    break;
-
     case "pointerout":
     tooltip.removeClass("show");
     break;
+
+    case "pointerover":
+    tooltip.setHTML(text).addClass("show");
 
     case "pointermove":
     if(frameId) break;

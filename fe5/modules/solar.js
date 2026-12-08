@@ -12,7 +12,7 @@ export const period = (near, far, mass) => 2 * Math.PI * ((near + far) ** 3 / (8
 /**@type {Map<string, {children: string[];} & solarTreeFormat>} */
 const treeMap = new Map();
 
-class SkyObject {
+export class SkyObject {
   #rawData;
 
   /**
@@ -83,11 +83,19 @@ class SkyObject {
     return this.#rawData.rotationPeriod === 0;
   }
 
+  get isOrbitRetrograde() {
+    return this.#rawData.isRetrograde ?? false;
+  }
+
+  get radius() {
+    return this.#rawData.radius;
+  }
+
   get orbitalPeriod() {
     const parent = this.parent;
     if(!parent) return null;
 
-    if(parent.#rawData.isCenter) {
+    if(parent.id === CENTER) {
       let mass;
       switch(this.id) {
         case "sun-1":
@@ -113,10 +121,17 @@ class SkyObject {
     if(!parent) return null;
     return this.near * Math.cbrt(this.mass / (3 * parent.mass));
   }
+
+  get raw() {
+    return this.#rawData;
+  }
 }
 
+function _SkyObject() {}
+
 (() => {
-  const TREE = [{id:CENTER,name:"远征系重心",isCenter:true},{id:"sun-1",name:"主星",parent:CENTER,mass:2.215e30,near:24168154627.539505,far:26111154627.539505,rotationPeriod:1949184.2},{id:"sun-2",name:"序星",parent:CENTER,mass:3.318e29,near:1.6134e11,far:1.7431e11,rotationPeriod:203009.3},{id:"pbr-7",name:"PBR-7",parent:"sun-2",mass:4.416e23,near:1.2283e10,far:1.2986e10,rotationPeriod:0},{id:"pbr-7-1",name:"PBR-7.1",parent:"pbr-7",mass:4.865e19,near:26391.812,far:26399.433,rotationPeriod:19314.9819},{id:"pbr-7-2",name:"PBR-7.2",parent:"pbr-7",mass:2.113e19,near:41871.732,far:41909.023,rotationPeriod:30819.3789},{id:"pbr-7-3",name:"PBR-7.3",parent:"pbr-7",mass:5.037e18,near:56354.167,far:56391.761,rotationPeriod:9522.7560},{id:"fe5",name:"Fe5",parent:"sun-2",mass:7.589e24,near:2.0214e10,far:2.1019e10,rotationPeriod:0},{id:"lunar-1",name:"耀月",parent:"fe5",mass:5.104e22,near:341277810,far:348574107,rotationPeriod:148332.4961},{id:"lunar-2",name:"潜月",parent:"fe5",mass:3.0339e23,near:656599042,far:689143759,rotationPeriod:206129.3621},{id:"electron",name:"系外电子",parent:CENTER,mass:6.451e24,near:3.1762e12,far:3.8631e12,rotationPeriod:2217917.7512},{id:"electron-1",name:"电子-α",parent:"electron",mass:3.0356e22,near:551614936.0,far:597949376.7,rotationPeriod:1132289.1326},{id:"electron-2",name:"电子-β",parent:"electron",mass:9.6855e21,near:1097025864.5,far:1126651905.8,rotationPeriod:2160140.0737}];
+  const TREE = [{id:CENTER,name:"远征系重心",isCenter:true,near:0,far:0,radius:0},{id:"sun-1",name:"主星",parent:CENTER,mass:2.215e+30,near:24206227180.023556,far:26073082075.055454,rotationPeriod:1949184.2,radius:746820000,$initPct:0.5},{id:"sun-2",name:"序星",parent:CENTER,mass:3.318e+29,near:161340000000,far:174310000000,rotationPeriod:203009.3,radius:364160000},{id:"pbr-7",name:"PBR-7",parent:"sun-2",mass:4.416e+23,near:12283000000,far:12986000000,rotationPeriod:0,isRetrograde:true,radius:2677100,$initPct:0.13927},{id:"pbr-7-1",name:"PBR-7.1",parent:"pbr-7",mass:48650000000000000000,near:26391812,far:26399433,rotationPeriod:19314.9819,radius:186597.7,$initPct:0.04644},{id:"pbr-7-2",name:"PBR-7.2",parent:"pbr-7",mass:21130000000000000000,near:41871732,far:41909023,rotationPeriod:30819.3789,radius:142100.1,$initPct:0.4707},{id:"pbr-7-3",name:"PBR-7.3",parent:"pbr-7",mass:5037000000000000000,near:56354167,far:56391761,rotationPeriod:9522.756,radius:89073,$initPct:0.53175},{id:"fe5",name:"Fe5",parent:"sun-2",mass:7.589e+24,near:20214000000,far:21019000000,rotationPeriod:0,isRetrograde:true,radius:7082300},{id:"lunar-1",name:"耀月",parent:"fe5",mass:3.3016e+22,near:101486324,far:102442426,rotationPeriod:148332.4961,radius:1210885.1,$initPct:0.56818},{id:"lunar-2",name:"潜月",parent:"fe5",mass:5.104e+22,near:341277810,far:348574107,rotationPeriod:148332.4961,radius:1406601.2,$initPct:0.09953},{id:"electron",name:"系外电子",parent:CENTER,mass:6.451e+24,near:3176200000000,far:3863100000000,rotationPeriod:2217917.7512,radius:5681300,$initPct:0.11334},{id:"electron-1",name:"电子-α",parent:"electron",mass:3.0356e+22,near:551614936,far:597949376.7,rotationPeriod:1132289.1326,radius:1365103.5,$initPct:0.27631},{id:"electron-2",name:"电子-β",parent:"electron",mass:9.6855e+21,near:1097025864.5,far:1126651905.8,rotationPeriod:2160140.0737,radius:810566.1,$initPct:0.60163}];
+
 
   for(const data of TREE) {
     const obj = Object.defineProperty(data, "children", {
@@ -134,6 +149,33 @@ class SkyObject {
   }
 
   treeMap.get(CENTER).mass = treeMap.get("sun-1").mass + treeMap.get("sun-2").mass;
+
+
+  /**@type {Map<string, any>} */
+  const rawMap = new Map();
+
+  function add(id, obj) {
+    const raw = new _SkyObject();
+
+    for(const key in obj) {
+      Object.defineProperty(raw, key, {
+        value: obj[key],
+        writable: false
+      });
+    }
+
+    Object.defineProperty(raw, "children", {
+      value: [],
+      writable: false
+    });
+    
+    rawMap.set(id, raw);
+  }
+
+  add("sun-1", {id:"sun-1",name:"主星",parent:CENTER,mass:2.215e+30,near:24206227180.023556,far:26073082075.055454,rotationPeriod:1949184.2,radius:746820000,$initPct:0.5});
+  add("sun-2", {id:"sun-2",name:"序星",parent:CENTER,mass:3.318e+29,near:161340000000,far:174310000000,rotationPeriod:203009.3,radius:364160000});
+  add(CENTER, {id:CENTER,name:"远征系重心",near:0,far:0,radius:0,rotationPeriod:0,mass:rawMap.get("sun-1").mass+rawMap.get("sun-2").mass});
+
 })();
 
 /**
