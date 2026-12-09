@@ -1,5 +1,5 @@
 import { fetchJson } from "./index.js";
-import { period, getSkyObject } from "./solar.js";
+import { getSkyObject } from "./solar.js";
 
 /**@typedef {Time | timestamp} TimeObject */
 

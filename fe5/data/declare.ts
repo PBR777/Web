@@ -25,31 +25,33 @@ type mapDataFormat = {
 }[];
 
 
-type solarTreeFormat = {
+type SkyObjectStructure = {
   /**天体ID */
   id: string;
-
   /**天体名称 */
   name: string;
-  /**父天体ID，即正在环绕的天体。 */
-  parent?: string;
-
-  /**天体质量 */
-  mass: number;
+  /**父天体，即正在环绕的天体。 */
+  parent: SkyObjectStructure | null;
+  /**父天体ID */
+  parentId: string | null;
+  /**子天体 */
+  children: SkyObjectStructure[];
 
   /**近拱点距离 */
   near: number;
   /**远拱点距离 */
   far: number;
-
-  /**自转周期，为0时代表该天体已被潮汐锁定。 */
-  rotationPeriod: number;
-
+  /**天体质量 */
+  mass: number;
   /**赤道半径 */
   radius: number;
 
-  /**轨道的顺行与逆行状态，默认/false顺行，true逆行。 */
-  isRetrograde?: boolean;
+  /**自转周期 */
+  rotationPeriod: number;
+  /**轨道的顺行与逆行状态，false顺行，true逆行。 */
+  isRetrograde: boolean;
+  /**潮汐锁定，true为锁定，false为不锁定。 */
+  isTidalLocked: boolean;
 
   starInfo?: {
     temperature: number; // In K
@@ -57,7 +59,7 @@ type solarTreeFormat = {
 
   // $开头的属性为约化数据，等我有那个能力后再转写成更严谨的形式。
   /**指定0-00-00 00:000时，天体在轨道百分之几的位置。 */
-  $initPct?: number;
+  $initPct: number;
 };
 
 

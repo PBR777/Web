@@ -92,10 +92,10 @@
           obj: child,
           element: g,
           period: 2 * Math.PI / child.orbitalPeriod,
-          offset: (child.raw.$initPct ?? 0) * 2 * Math.PI,
+          offset: (child.$initPct ?? 0) * 2 * Math.PI,
         }
 
-        if(child.isOrbitRetrograde) {
+        if(child.isRetrograde) {
           obj.period = -obj.period;
           obj.offset = -obj.offset;
         }
