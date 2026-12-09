@@ -1,10 +1,10 @@
 import { create, fetchText } from "/fe5/modules/index.js";
 
 /**
- * const obj = getToolObject("name");
+ * const obj = await getToolObject("name");
  * positionYouWantToInject.append(obj.tool);
  * 
- * 当工具组件已经注入且**已经出现**在文档里面时，调用obj.execute启动工具，这确保了工具内部的script（像document.querySelector）不会出错。
+ * 当工具组件已经注入且**已经出现**在文档里面时，调用 obj.execute 启动工具，这确保了工具内部的script（像document.querySelector）不会出错。
  */
 
 async function getToolObject(toolName) {

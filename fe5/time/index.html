@@ -7,6 +7,7 @@
   
   <meta name="no-title" content="">
   <meta name="no-background" content="">
+  <meta name="no-sidebar" content="">
 
   <link rel="stylesheet" href="/fe5/root.css">
   <script type="module" src="/fe5/root.js"></script>
@@ -59,6 +60,18 @@
       top: 50%;
 
       translate: -50% -50%;
+    }
+
+    #tool-area {
+      width: 95%;
+      max-width: 1500px;
+
+      font-size: 120%;
+      padding: 8px 0;
+
+      text-align: center;
+
+      user-select: none;
     }
   </style>
 
@@ -183,6 +196,27 @@
       new ResizeObserver(() => simulator.style.maxWidth = `${Math.min(window.innerHeight * 0.95, window.innerWidth)}px`)
         .observe(document.body);
     })();
+
+    document.querySelector("#tool-area").addEventListener("toggle", async ev => {
+      const target = ev.target;
+
+      const {default: getToolObject} = await import("/fe5/tools/load.js");
+      
+      try {
+        
+        const tool = await getToolObject("time-converter");
+        target.append(tool.tool);
+        tool.execute();
+
+        target.querySelector("#state-text").remove();
+
+      } catch(err) {
+        console.error(err);
+        target.querySelector("#state-text").textContent = "加载失败 :(";
+      }
+
+      target.scrollIntoView({ block: "center" })
+    }, { once: true });
     
   </script>
 
@@ -201,5 +235,10 @@
   <svg id="simulator">
     <g id="pivot"></g>
   </svg>
+
+  <details id="tool-area">
+    <summary>时间转换工具</summary>
+    <span id="state-text">加载中...</span>
+  </details>
 </body>
 </html>

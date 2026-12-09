@@ -16,6 +16,7 @@ function SkyObject() {}
 Object.defineProperties(SkyObject.prototype, {
   parent: {value: null},
   parentId: {value: null},
+  children: {value: []},
 
   near: {value: 0},
   far: {value: 0},
