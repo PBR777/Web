@@ -16,6 +16,18 @@
       aspect-ratio: 1 / 1;
       width: 95%;
       display: none;
+
+      border: 2px dashed;
+      border-color: transparent;
+      border-radius: 10px;
+
+      transition: border-color 0.3s;
+
+      touch-action: none;
+    }
+
+    #simulator:hover {
+      border-color: #1b1b1b;
     }
 
     .orbit {
@@ -58,7 +70,7 @@
     import { create } from "/fe5/modules/index.js";
 
     const SCALE = 1e-7;
-    const SIZE = 1;
+    const SIZE = 10000;
 
     const objMap = new Map();
 
@@ -83,7 +95,7 @@
         orbit.setAttribute("vector-effect", "non-scaling-stroke");
 
         const r = (child.long + child.short) / 2 * SCALE;
-        orbit.style.r = `${r}px`;
+        orbit.r.baseVal.value = r;
         
         g.append(constructOrbit(child, r));
 
@@ -152,9 +164,7 @@
       const x = objMap.get("sun-2").x + objMap.get("fe5").x;
       const y = objMap.get("sun-2").y + objMap.get("fe5").y;
 
-      
-      pivot.style.transform = `translate(${-x}px, ${-y}px)`;
-      pivot.style.scale = "0.008";
+      pivot.style.transform = `scale(80) translate(${-x}px, ${-y}px)`;
     
       requestAnimationFrame(update);
     }
@@ -165,11 +175,12 @@
     update(0);
 
     (() => {
+      /**@type {SVGSVGElement} */
       const simulator = document.querySelector("#simulator");
       simulator.setAttribute("viewBox", `${-SIZE / 2} ${-SIZE / 2} ${SIZE} ${SIZE}`);
       simulator.style.display = "block";
 
-      new ResizeObserver(() => simulator.style.maxWidth = `${Math.min(window.screen.height * 0.95, window.screen.width)}px`)
+      new ResizeObserver(() => simulator.style.maxWidth = `${Math.min(window.innerHeight * 0.95, window.innerWidth)}px`)
         .observe(document.body);
     })();
     
