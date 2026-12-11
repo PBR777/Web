@@ -26,6 +26,8 @@ if(!document.querySelector("meta[name='no-title']")) {
       setTitle(document.title);
     }
   }).appendTo(headingDiv);
+} else {
+  setTitle();
 }
 
 document.body.insertAdjacentElement("afterbegin", headingDiv.raw);

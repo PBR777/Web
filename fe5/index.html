@@ -52,6 +52,7 @@
     }
 
     #title h1 {
+      font-family: "xolonium", sans-serif;
       margin: 0px;
       text-align: left;
       margin: 0 0 0 20px;
@@ -61,6 +62,10 @@
       text-wrap-mode: nowrap;
     
       animation: floatingText 5s ease-in-out infinite alternate;
+    }
+
+    #title h1 span {
+      font-family: "xolonium", sans-serif;
     }
 
     #title .planet {
@@ -101,6 +106,39 @@
     import {loadMap} from "/fe5/modules/map.js";
 
     loadMap("fe5-winkel_tripel-lined").appendTo(document.getElementById("map-slot"));
+
+    const checkPwd = ev => {
+      const pwd = ev.target.value;
+      if(pwd !== "316900") return;
+
+      const parent = ev.target.parentElement;
+      if(!parent) return;
+
+      parent.innerHTML = "";
+      parent.append(document.querySelector("#template").content.cloneNode(true));
+    }
+
+    document.querySelector("#pwd").onchange = checkPwd;
+    document.querySelector("#pwd").oninput = checkPwd;
+
+    const table = document.querySelector("#table");
+    const msg = "自由探索吧，这里有很多很棒的故事。我会尽可能收集更多Fe5 Stuff进来！";
+    const fragment = document.createDocumentFragment();
+
+    for(let i = 0; i < msg.length; i += 7) {
+      const text = msg.slice(i, i + 7);
+      const tr = document.createElement("tr");
+      fragment.append(tr);
+      
+      for(const char of text) {
+        const td = document.createElement("td");
+        td.innerText = char;
+        tr.append(td);
+      }
+    }
+
+    table.append(fragment);
+    
   </script>
 </head>
 
@@ -121,6 +159,7 @@
 
   <text-box>
     <h2>快速连接</h2>
+
     <a href="/fe5/wiki/">百科</a>
     <a href="/fe5/bio/">已收录编号</a>
     <a href="/fe5/time/">时钟</a>
@@ -130,6 +169,8 @@
   </text-box>
 
   <text-box>
+    <h2>简言</h2>
+
     <p>在<obf-text>IDK.</obf-text>光年之外的一颗行星——Fe5上。人类已经登上这颗美丽行星，重写了许多旧有常识，更突破了很多科技难题。</p>
     <p>现在，错误的时空链接却打通了过去和未来。</p>
     <p>我想分享很多东西，各种科技、现象、知识、甚至传奇……我不知道什么时候能将它们全部塞进来。</p>
@@ -139,14 +180,69 @@
   </text-box>
 
   <text-box>
+    <info-box class="svg">
+      <svg width="64" height="64" viewBox="-32 -32 128 128"><defs><linearGradient x1="240" y1="143.625" x2="240" y2="216.375" gradientUnits="userSpaceOnUse" id="b"><stop offset="0" stop-color="#ffffdf" stop-opacity="0"/><stop offset=".5" stop-color="#ffffdf" stop-opacity=".12"/><stop offset="1" stop-color="#ffffdf" stop-opacity="0"/></linearGradient><linearGradient x1="271.502" y1="161.813" x2="208.499" y2="198.187" gradientUnits="userSpaceOnUse" id="c"><stop offset="0" stop-color="#ffffdf" stop-opacity="0"/><stop offset=".5" stop-color="#ffffdf" stop-opacity=".12"/><stop offset="1" stop-color="#ffffdf" stop-opacity="0"/></linearGradient><linearGradient x1="271.502" y1="198.188" x2="208.499" y2="161.813" gradientUnits="userSpaceOnUse" id="d"><stop offset="0" stop-color="#ffffdf" stop-opacity="0"/><stop offset=".5" stop-color="#ffffdf" stop-opacity=".12"/><stop offset="1" stop-color="#ffffdf" stop-opacity="0"/></linearGradient><radialGradient cx="240" cy="180" r="21.179" fx="240" fy="180" gradientUnits="userSpaceOnUse" id="a"><stop offset="0" stop-color="#ffffdf" stop-opacity="0"/><stop offset=".28" stop-color="#ffffdf" stop-opacity=".1"/><stop offset="1" stop-color="#ffffdf" stop-opacity="0"/></radialGradient></defs><path d="M41.701 42.263l-8.55-3.033-1.65 8.922-1.648-8.922-8.551 3.033 6.902-5.889-6.902-5.888 8.55 3.033 1.65-8.922 1.648 8.922 8.551-3.033-6.902 5.888z" fill-opacity=".079" fill="#ffffdf"/><path d="M34.3 41.222l-2.799-3.28-2.798 3.28 1.441-4.064-4.24-.784 4.24-.783-1.441-4.064 2.798 3.28 2.8-3.28-1.442 4.064 4.24.783-4.24.784z" fill-opacity=".16" fill="#fff"/><path d="M218.821 180c0-11.697 9.482-21.179 21.18-21.179 11.696 0 21.178 9.482 21.178 21.179s-9.482 21.179-21.179 21.179-21.179-9.482-21.179-21.179z" fill="url(#a)" transform="translate(-208.499 -143.625)"/><path d="M240 216.375L238.533 180 240 143.626 241.467 180z" fill="url(#b)" transform="translate(-208.499 -143.625)"/><path d="M208.499 198.187l30.768-19.457 32.234-16.917-30.768 19.458z" fill="url(#c)" transform="translate(-208.499 -143.625)"/><path d="M208.499 161.813l32.234 16.917 30.768 19.457-32.234-16.917z" fill="url(#d)" transform="translate(-208.499 -143.625)"/><path text="以查看文字或图片后的解释！" d="M31.501 43.946l-1.06-5.736-5.497 1.95 4.437-3.786-4.437-3.785 5.497 1.95 1.06-5.736 1.06 5.735 5.498-1.95-4.438 3.786 4.438 3.786-5.498-1.95z" fill="#fff"/></svg>
+      <span tooltip text="或者悬停在上方svg图的特定位置上（这里是星星）">你可以将光标悬停在这种文字上</span>
+    </info-box>
+    <p><span text="看上去正常却暗藏玄机的文字！阅读的时候光标一定要紧跟视线 :)">或者这种……</span></p>
+    <p><span tooltip text="左上角有一个按钮，那是侧边栏，可以帮助你快速定位。">嗯……</span></p>
+
+    <template id="template">
+      <obf-text>0000</obf-text>不要<obf-text>0</obf-text>想<obf-text>000</obf-text>着阅<obf-text>00000</obf-text>读红色乱<obf-text>000</obf-text>码，你<obf-text>0</obf-text>读不懂<obf-text>0000000</obf-text>的。
+    </template>
+
+    <h3 style="display: none;">（哈！316900）</h3>
+    <span>
+      <label for="pwd">Passwords: </label>
+      <input id="pwd" type="text" placeholder="..." maxlength="6">
+    </span>
+
+    <p>不管怎样，这个网站比你想象中还要<b>深</b><del>几十亿倍</del>，甚至比<code>2000米</code>还深。</p>
+
+    <strong>小心溺水！</strong>
+
+    <table id="table"></table>
+    
+    <text-box>
+      <text-box>
+        <text-box>
+          <text-box>
+            <text-box>
+              <text-box>
+                <text-box>
+                  <text-box>
+                    <text-box>
+                      <p>我是<id->777</id->，来自<a href="/fe5/wiki/settings/deversity/#秘境教学区">秘境教学区</a>。我无法与你实时沟通，不过我相信你可以从这些页面里获取足够的信息。</p>
+                    </text-box>
+                  </text-box>
+                </text-box>
+              </text-box>
+            </text-box>
+          </text-box>
+        </text-box>
+      </text-box>
+    </text-box>
+    <p>Keep<sup>Moving</sup>, Keep<sub>Diving</sub>.</p>
+    <p>Never stop <b>dreaming</b>.</p>
+    <p>虽然我们终究无法相遇，只要这些信息能传出去，我就满足了。</p>
+    <p>继续探索吧，查看你想查看的页面。记得回来，我会带新东西来的。</p>
+    <br>
+    <br>
+    <span><code>ಠಿ_ಠ</code></span>
+    <br>
+    <br>
+  </text-box>
+  <text-box>
+    <h2>指引</h2>
+
     <p>不知道从哪里开始？先看看这些……</p>
     <a href="/fe5/wiki/settings/time-system/">百科/时间系统</a>
     <a href="/fe5/wiki/settings/lifestyle/">百科/生活方式</a>
     <a href="/fe5/wiki/env/radiation-side/">百科/辐照面</a>
+    <a href="/fe5/wiki/settings/life-management/">百科/生命管理</a>
 
     <span>Fe5地图</span>
     <info-box id="map-slot"></info-box>
   </text-box>
-
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CENTER = "_center";
+export const CENTER = "_center";
 
 export const G = (6.674184e-11 + 6.674484e-11) / 2;
 
@@ -68,7 +68,8 @@ Object.defineProperties(SkyObject.prototype, {
   },
   orbitalEccentricity: {
     get() {
-      return this._override("orbitalEccentricity", (this.far - this.near) / (this.far + this.near));
+      const result = (this.far - this.near) / (this.far + this.near);
+      return this._override("orbitalEccentricity", Number.isNaN(result) ? null : result);
     }
   },
   hillRadius: {

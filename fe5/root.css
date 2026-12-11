@@ -1,3 +1,12 @@
+/** Xolonium by Severin Meyer */
+@font-face {
+  font-family: "xolonium";
+  src: url("/fe5/assets/xolonium-regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --border-color: #2525258e;
   --background-color: #181818ad;
@@ -83,8 +92,7 @@ h1 {
 
   font-size: 320%;
 
-  font-variant: small-caps;
-  font-family: Arial;
+  font-family: "xolonium", sans-serif;
 }
 
 a {
@@ -215,7 +223,8 @@ li {
 }
 
 code {
-  font-family: 'Courier New', Courier, monospace;
+  /* font-family: 'Courier New', Courier, monospace; */
+  font-family: "xolonium", sans-serif;
   text-shadow: 1px 1px 0 color-mix(in srgb, currentColor 70%, black 30%);
 
   border: 2px dashed var(--border-color);
@@ -235,6 +244,10 @@ del {
 
 @keyframes flashingWarning {
   50% {border-color: #ec575785;}
+}
+
+b {
+  color: #f55151;
 }
 
 strong {

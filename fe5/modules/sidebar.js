@@ -36,12 +36,9 @@ const overlay = create("div", ".sidebar-overlay")
   .addListener("click", () => sidebarControl(false));
 
 const updateTree = (() => {
-  let timeoutId = null;
   let isFirstLoad = true;
 
   function update() {
-    timeoutId = null;
-
     anchorDiv.setHTML("");
     anchorTitle.setText(document.title);
     anchorDiv.append(anchorTitle);
@@ -80,10 +77,7 @@ const updateTree = (() => {
     }
   }
 
-  return HAS_SIDEBAR ? () => {
-    clearTimeout(timeoutId);
-    timeoutId = setTimeout(update, 100);
-  } : () => {};
+  return update;
 })();
 
 const sidebarControl = (() => {
@@ -114,15 +108,14 @@ const sidebarControl = (() => {
 })();
 
 /**
- * 
  * @param {string} title 
  */
-export function setTitle(title) {
+export function setTitle(title = document.title) {
   document.title = title;
   const titleHeading = document.querySelector("#document-title");
   if(titleHeading) titleHeading.innerText = title;
   
-  updateTree();
+  if(HAS_SIDEBAR) updateTree();
 }
 
 loadStyle("sidebar").then(() => {

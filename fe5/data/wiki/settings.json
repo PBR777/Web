@@ -18,5 +18,9 @@
   {
     "name": "投票系统",
     "path": "voting"
+  },
+  {
+    "name": "生命管理",
+    "path": "life-management"
   }
 ]

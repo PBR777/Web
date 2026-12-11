@@ -107,7 +107,7 @@
   <script type="module">
     import { create, fetchJson } from "/fe5/modules/index.js";
     import { loadMap } from "/fe5/modules/map.js";
-    import { getSkyObject } from "/fe5/modules/solar.js";
+    import { getSkyObject, CENTER } from "/fe5/modules/solar.js";
 
     const ANI_DURATION = 200;
 
@@ -253,7 +253,7 @@
 }
           `).appendTo(fragment);
 
-        const rawTree = buildSolarTree(getSkyObject("_center"));
+        const rawTree = buildSolarTree(getSkyObject(CENTER));
 
         fragment.append(create("span", "#description").setHTML(`<a href="/fe5/wiki/solar/sofar-system/">远征系</a>的天体树`).raw, generateSolarTree(rawTree));
       }
@@ -268,7 +268,7 @@
         children: []
       };
 
-      if(!obj.hasChild) return item;
+      if(obj.children === 0) return item;
 
       for(const childObj of obj.children) {
         const child = buildSolarTree(childObj);
