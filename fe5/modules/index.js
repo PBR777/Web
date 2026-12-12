@@ -302,6 +302,7 @@ export function loadImage(url, isLazy = false) {
       }, defaultSetting)
       .setAttr("loading", isLazy ? "lazy" : "eager")
       .setAttr("src", url)
+      .setAttr("alt", url)
       .appendTo(div);
   }).finally(() => controller.abort());
 

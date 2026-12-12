@@ -95,7 +95,7 @@
 </style>
 
 <script type="module" class="to-be-executed">
-  import { createTime } from "/fe5/modules/time-system.js";
+  import { from } from "/fe5/modules/time-system.js";
 
   const root = document.getElementById("time-convert");
   const valMap = new Map();
@@ -125,7 +125,7 @@
       s: getVal("s")
     };
 
-    return createTime(time).toSecond();
+    return from(time).toSecond();
   }
 
   function getEarthSec() {
@@ -168,7 +168,7 @@
   }
 
   function convertToSpecifiedUnit(unit, sec) {
-    const time = createTime(sec);
+    const time = from(sec);
 
     switch(unit) {
       case "Y": return time.toY(sec);
@@ -219,7 +219,7 @@
   root.querySelector("#time-simplify").addEventListener("click", () => {
     const sec = getEarthSec();
     setEarthTime(secToTime(sec));
-    setFe5Time(createTime(sec));
+    setFe5Time(from(sec));
   });
 
 </script>

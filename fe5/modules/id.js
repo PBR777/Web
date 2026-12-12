@@ -10,26 +10,6 @@ const ZONE_CODE_BIN = {
   "11": "M"
 }
 
-class Id extends HTMLElement {
-  constructor() {
-    super();
-  }
-
-  clickHandler() {
-    location.href = `/fe5/bio/?id=${this.textContent}&redirect`;
-  }
-
-  connectedCallback() {
-    this.addEventListener("click", this.clickHandler);
-  }
-
-  disconnectedCallback() {
-    this.removeEventListener("click", this.clickHandler);
-  } 
-}
-
-customElements.define("id-", Id);
-
 /**
  * Convert an id to a full and correct id
  * @param {string} rawId

@@ -2,5 +2,9 @@
   {
     "name": "全同论",
     "path": "congruence-theory"
+  },
+  {
+    "name": "通灵学",
+    "path": "souling"
   }
 ]

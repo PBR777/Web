@@ -1,6 +1,6 @@
 import { loadStyle, create } from "./index.js"
 
-const DURATION = 300;
+const DURATION = 250;
 const HAS_SIDEBAR = !document.head.querySelector("meta[name='no-sidebar']");
 
 let isSidebarShowing = false;

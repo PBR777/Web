@@ -36,6 +36,8 @@
 [tooltip] {
   text-decoration: underline solid;
   animation: flashingLine 2s infinite;
+
+  cursor: help;
 }
 
 [tooltip]::after {

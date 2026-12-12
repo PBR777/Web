@@ -12,6 +12,24 @@ export const period = (near, far, mass) => 2 * Math.PI * ((near + far) ** 3 / (8
 /**@type {Map<string, SkyObjectStructure>} */
 const objMap = new Map();
 
+const specialParentMass = obj => {
+  if(obj.parentId !== CENTER) return null;
+
+  let mass;
+  switch(obj.id) {
+    case "sun-1":
+    mass = objMap.get("sun-2").mass;
+    break;
+
+    case "sun-2":
+    mass = objMap.get("sun-1").mass;
+    break;
+  }
+
+  if(mass) return mass ** 3 / (obj.mass + mass) ** 2;
+  return null;
+}
+
 function SkyObject() {}
 Object.defineProperties(SkyObject.prototype, {
   parent: {value: null},
@@ -41,28 +59,15 @@ Object.defineProperties(SkyObject.prototype, {
   },
   short: {
     get() {
-      return this._override("short", Math.sqrt(this.far * this.near));
+      return this._override("short", (this.far * this.near) ** 0.5);
     }
   },
   orbitalPeriod: {
     get() {
       if(!this.parent) return this._override("orbitalPeriod", null);
 
-      if(this.parent.id === CENTER) {
-        let mass;
-        switch(this.id) {
-          case "sun-1":
-          mass = objMap.get("sun-2").mass;
-          break;
-
-          case "sun-2":
-          mass = objMap.get("sun-1").mass;
-          break;
-        }
-
-        if(mass) return this._override("orbitalPeriod", period(this.near, this.far, mass ** 3 / (this.mass + mass) ** 2));
-      }
-
+      const parentMass = specialParentMass(this);
+      if(parentMass) return this._override("orbitalPeriod", period(this.near, this.far, parentMass));
       return this._override("orbitalPeriod", period(this.near, this.far, this.parent.mass + this.mass));
     }
   },
@@ -75,7 +80,9 @@ Object.defineProperties(SkyObject.prototype, {
   hillRadius: {
     get() {
       if(!this.parent) return this._override("hillRadius", null);
-      return this._override("hillRadius", this.near * Math.cbrt(this.mass / (3 * this.parent.mass)));
+
+      const parentMass = specialParentMass(this) ?? this.parent.mass;
+      return this._override("hillRadius", this.near * Math.cbrt(this.mass / (3 * parentMass)));
     }
   },
 

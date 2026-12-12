@@ -232,7 +232,7 @@ class Time {
   }
 }
 
-export const createTime = Time.construct;
+export const from = Time.construct;
 
 let clockOffset = 0;
 
@@ -262,12 +262,13 @@ export default {
   D_CONST,
   H_CONST,
   HP_CONST,
+  SEASON_PERIOD,
 
   simplify,
   secToTime,
   timeToSec,
   stringify,
-  createTime,
+  from,
   now,
   calibrate
 }

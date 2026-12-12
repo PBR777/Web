@@ -1,12 +1,20 @@
+@keyframes flashing {
+  0% { color: #f15b5b; }
+  100% { color: #ff0000; }
+}
+
 obf-text {
   display: inline-block;
 
-  color: red;
+  color: #ff0000;
 
   text-align: center;
   font-family: monospace;
   font-size: 135%;
+  font-weight: bold;
   
   user-select: none;
   cursor: wait;
+
+  animation: flashing 1s infinite ease-in-out alternate;
 }

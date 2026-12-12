@@ -34,10 +34,7 @@ customElements.define("obf-text", ObfucatedText);
 loadStyle("text-obfucation").then(() => {
   setInterval(() => {
     for(const text of visibleObfucatedText) {
-      text.textContent = Array
-        .from({ length: text.textContent.length }, () => 
-          String.fromCharCode((Math.random() * 94 | 0) + 33))
-        .join("");
+      text.textContent = String.fromCharCode(...Array.from({ length: text.textContent.length }, () => (Math.random() * 94 | 0) + 33));
     }
   }, 40);
 }).catch(err => {

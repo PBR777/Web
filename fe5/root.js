@@ -32,6 +32,11 @@ if(!document.querySelector("meta[name='no-title']")) {
 
 document.body.insertAdjacentElement("afterbegin", headingDiv.raw);
 
+document.addEventListener("click", ev => {
+  if(ev.target.tagName.toLowerCase() !== "id-") return;
+  location.href = `/fe5/bio/?id=${ev.target.textContent}&redirect`;
+});
+
 await Promise.race([
   calStyleStatus().then(console.log),
   new Promise((_, reject) => setTimeout(reject, 5000))

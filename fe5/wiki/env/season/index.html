@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Season</title>
+
+  <link rel="stylesheet" href="/fe5/root.css">
+
+  <script type="module" src="/fe5/root.js"></script>
+
+  <script type="module" src="/fe5/modules/tooltip.js"></script>
+
+  <script type="module">
+    import { getSkyObject as $ } from "/fe5/modules/solar.js";
+    import Time from "/fe5/modules/time-system.js";
+
+    const set = (id, text) => document.getElementById(id).setAttribute("text", text);
+
+    set("far", `~${$("sun-1").far + $("sun-2").far}m`);
+    set("near", `~${$("sun-1").near + $("sun-2").near}m`);
+    set("half-season", `~${Time.SEASON_PERIOD / 2}s`);
+  </script>
+</head>
+<body>
+  <text-box>
+    <h2>季节</h2>
+
+    <p>虽然Fe5的自转轴几乎垂直于双星的公转轴，Fe5仍然有季侯变化。Fe5季节并不是地域性的，Fe5的季节是全球同步的。</p>
+
+    <h3>原因</h3>
+    <p>序星到主星的距离并非恒定，最远可达<span tooltip id="far">~2000亿米</span>，最近只有<span tooltip id="near">~1855亿米</span>。双星距离从最近到最远大约需要<span tooltip id="half-season">2043万秒</span>，即大约<code>5.668D</code>。</p>
+    <p>当双星距离最短时，Fe5到主星的距离变短，<del text="或者行星平衡温度公式">根据直觉，</del>Fe5表面温度就会上升。反之，当双星距离最远时，Fe5的表面温度就会下降。这也正是Fe5季节形成的原因。</p>
+
+    <h3>季节偏移</h3>
+    <p>Fe5上，季节循环周期大约为<code>11.336D</code>，比<code>1Y</code>多出大约<code>0.336D</code>。也就是说，季节并不是与“年”同步的，每过一年，季节都会偏移一些。这个现象就是<code>季节偏移</code>。</p>
+  </text-box>
+</body>
+</html>
