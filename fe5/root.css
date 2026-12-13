@@ -327,18 +327,18 @@ info-box:hover {
 }
 
 @keyframes flashingUnderline {
-  50% {border-bottom-color: transparent;}
+  50% {border-color: transparent;}
 }
 
 id- {
   display: inline-block;
   color: #ffc815;
 
-  border-bottom: solid 2px;
+  border-bottom: solid 2px currentColor;
 
   padding: 0 2px;
 
-  animation: flashingUnderline 1.5s infinite;
+  animation: flashingUnderline 2s infinite;
 
   cursor: pointer;
 }

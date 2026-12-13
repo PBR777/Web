@@ -81,8 +81,7 @@
           .setAttr("src", `/fe5/assets/zone/${id[0]}.png`),
         create("a", ".bio-links")
           .setText(id)
-          .setAttr("href", `/fe5/bio/${id}/`)
-        ).raw);
+          .setAttr("href", `/fe5/bio/${id}/`)).raw);
 
     const resultTextDiv = document.querySelector("#result-text-div");
 
@@ -143,25 +142,21 @@
       resultDiv.append(...results);
     }
 
-    async function load() {
+    try {
       const params = new URLSearchParams(location.search);
       const id = params.get("id");
       if(id) searchbar.value = id;
 
       update();
 
+      document.querySelector("#placeholder").remove();
+
       if(params.has("redirect")) {
         params.delete("redirect");
         history.replaceState({}, "", "/fe5/bio/?" + params.toString());
 
-        if(resultDiv.childElementCount === 1) return resultDiv.querySelector(".bio-links").click();
+        if(resultDiv.childElementCount === 1) resultDiv.querySelector(".bio-links").click();
       }
-
-      document.querySelector("#placeholder").remove();
-    }
-
-    try {
-      await load();
     } catch(err) {
       console.error(err);
       document.querySelector("#placeholder").innerText = `加载失败 :(\n${err}`;

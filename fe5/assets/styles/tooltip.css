@@ -30,11 +30,11 @@
 }
 
 @keyframes flashingLine {
-  50% {text-decoration-color: transparent;}
+  50% {border-color: #ffffff28;}
 }
 
 [tooltip] {
-  text-decoration: underline solid;
+  border-bottom: 2px solid #ffffffd0;
   animation: flashingLine 2s infinite;
 
   cursor: help;
